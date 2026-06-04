@@ -1,0 +1,11 @@
+# dependencias
+node_modules
+# build
+dist
+# secretos (llaves de Supabase) — NUNCA subir
+.env
+.env.local
+# varios
+.DS_Store
+*.log
+.vercel
