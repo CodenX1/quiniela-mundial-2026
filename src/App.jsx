@@ -135,9 +135,9 @@ export default function App() {
     <div style={{ "--accent":accent, "--accent2":accent2, background:"#0d0d0f", color:"#ECEAE4",
       minHeight:"100vh", fontFamily:"'Hanken Grotesk',system-ui,sans-serif" }}>
       <Fonts />
-      <div style={{ maxWidth:480, margin:"0 auto", paddingBottom:88,
+      <div style={{ maxWidth:480, margin:"0 auto", paddingBottom:"calc(88px + env(safe-area-inset-bottom))",
         backgroundImage:`radial-gradient(120% 60% at 50% -10%, ${accent}22, transparent 60%)` }}>
-        <header className="px-5 pt-7 pb-3 flex items-center justify-between">
+        <header className="px-5 pb-3 flex items-center justify-between" style={{paddingTop:"calc(env(safe-area-inset-top) + 28px)"}}>
           <div>
             <div style={{fontFamily:"Space Mono,monospace",color:"var(--accent)"}} className="text-[11px] tracking-[0.3em] uppercase">Quiniela · hora CR</div>
             <h1 style={{fontFamily:"Anton",letterSpacing:.5,lineHeight:.95}} className="text-4xl mt-1">MUNDIAL <span style={{color:"var(--accent)"}}>2026</span></h1>
@@ -268,7 +268,7 @@ function Nav({ tab, setTab, isAdmin }) {
     { id: isAdmin && tab==="admin" ? "admin" : "perfil", label: isAdmin && tab==="admin"?"Admin":"Perfil", icon: isAdmin && tab==="admin"?ShieldCheck:User },
   ];
   return (
-    <nav style={{position:"fixed",bottom:0,left:0,right:0,maxWidth:480,margin:"0 auto",background:"rgba(13,13,15,.92)",backdropFilter:"blur(12px)",borderTop:"1px solid #ffffff14"}} className="flex">
+    <nav style={{position:"fixed",bottom:0,left:0,right:0,maxWidth:480,margin:"0 auto",background:"rgba(13,13,15,.92)",backdropFilter:"blur(12px)",borderTop:"1px solid #ffffff14",paddingBottom:"env(safe-area-inset-bottom)"}} className="flex">
       {items.map((t)=>{ const on=tab===t.id||(t.id==="perfil"&&tab==="admin"); const Icon=t.icon;
         return <button key={t.id} onClick={()=>setTab(t.id==="admin"?"admin":t.id)} className="flex-1 py-2.5 flex flex-col items-center gap-1">
           <Icon size={21} style={{color:on?"var(--accent)":"#6b6862"}}/>
